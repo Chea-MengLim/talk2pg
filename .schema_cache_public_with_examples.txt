@@ -1,0 +1,73 @@
+Table: public.regions
+Columns: region_id (INTEGER), region_name (VARCHAR(50))
+Example Row: [1, 'North America']
+
+---
+Table: public.addresses
+Columns: address_id (INTEGER), street_address (TEXT), city (VARCHAR(100)), postal_code (VARCHAR(20)), region_id (INTEGER)
+Example Row: [1, '1600 Amphitheatre Pkwy', 'Mountain View', '94043', 1]
+
+---
+Table: public.users
+Columns: user_id (INTEGER), username (VARCHAR(50)), email (VARCHAR(100)), password_hash (TEXT), created_at (TIMESTAMP)
+Example Row: [1, 'coder_1', 'user1@gmail.com', 'a722c63db8ec8625af6cf71cb8c2d939', datetime.datetime(2026, 3, 10, 7, 7, 14, 368092)]
+
+---
+Table: public.user_profiles
+Columns: profile_id (INTEGER), user_id (INTEGER), first_name (VARCHAR(50)), last_name (VARCHAR(50)), address_id (INTEGER)
+Example Row: [1, 1, 'James', 'Smith', 2]
+
+---
+Table: public.categories
+Columns: category_id (INTEGER), name (VARCHAR(100)), parent_category_id (INTEGER)
+Example Row: [1, 'Computing', None]
+
+---
+Table: public.products
+Columns: product_id (INTEGER), name (VARCHAR(200)), description (TEXT), price (NUMERIC(10, 2)), category_id (INTEGER), supplier_id (INTEGER)
+Example Row: [1, 'MacBook Pro 16', 'M3 Max, 32GB RAM, 1TB SSD', Decimal('3499.00'), 1, 4]
+
+---
+Table: public.suppliers
+Columns: supplier_id (INTEGER), company_name (VARCHAR(100)), contact_email (VARCHAR(100))
+Example Row: [1, 'Logitech Int.', 'sales@logitech.com']
+
+---
+Table: public.inventory
+Columns: inventory_id (INTEGER), product_id (INTEGER), stock_quantity (INTEGER), warehouse_location (VARCHAR(50))
+Example Row: [1, 1, 40, 'ZONE-2']
+
+---
+Table: public.orders
+Columns: order_id (INTEGER), user_id (INTEGER), order_date (TIMESTAMP), status (VARCHAR(20)), total_amount (NUMERIC(12, 2))
+Example Row: [1, 50, datetime.datetime(2026, 3, 9, 12, 0), 'Delivered', Decimal('0.00')]
+
+---
+Table: public.order_items
+Columns: order_item_id (INTEGER), order_id (INTEGER), product_id (INTEGER), quantity (INTEGER), unit_price (NUMERIC(10, 2))
+Example Row: [1, 1, 5, 1, Decimal('100.00')]
+
+---
+Table: public.payments
+Columns: payment_id (INTEGER), order_id (INTEGER), payment_method (VARCHAR(50)), transaction_id (VARCHAR(100)), amount_paid (NUMERIC(12, 2))
+Example Row: [1, 1, 'Credit Card', None, Decimal('100.00')]
+
+---
+Table: public.reviews
+Columns: review_id (INTEGER), product_id (INTEGER), user_id (INTEGER), rating (INTEGER), comment (TEXT)
+Example Row: [1, 2, 27, 5, 'Solid build quality.']
+
+---
+Table: public.shipments
+Columns: shipment_id (INTEGER), order_id (INTEGER), shipping_carrier (VARCHAR(50)), tracking_number (VARCHAR(100)), shipped_date (TIMESTAMP)
+Example Row: [1, 1, 'UPS', 'TRK1XYZ', datetime.datetime(2026, 3, 10, 7, 7, 14, 873081)]
+
+---
+Table: public.coupons
+Columns: coupon_id (INTEGER), code (VARCHAR(20)), discount_percent (INTEGER), expiry_date (DATE)
+Example Row: [1, 'WELCOME20', 20, datetime.date(2026, 12, 31)]
+
+---
+Table: public.activity_logs
+Columns: log_id (INTEGER), user_id (INTEGER), action (VARCHAR(100)), log_timestamp (TIMESTAMP)
+Example Row: [1, 23, 'Login', datetime.datetime(2026, 3, 10, 7, 7, 14, 971268)]

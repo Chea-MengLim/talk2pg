@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.envrc
+
+# Streamlit / cache
+.streamlit/
+**/.streamlit/
+
+# Environment & secrets
+.env
+.env.*
+*.env
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
