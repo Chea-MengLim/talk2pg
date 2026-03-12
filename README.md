@@ -1,4 +1,4 @@
-# Data Insights — Natural Language to SQL (NL2SQL)
+# Talk2PG — Natural Language to PostgreSQL (NL2SQL)
 
 A web application that lets you query a PostgreSQL database using natural language. Ask questions in plain English, and the app generates the corresponding SQL, runs it safely (read-only), and returns both a human-friendly answer and the generated PostgreSQL query.
 
@@ -39,7 +39,31 @@ A web application that lets you query a PostgreSQL database using natural langua
 cd /path/to/nl2sql-api
 ```
 
-### 2. Create and activate a virtual environment
+### 2. (Optional) Restore the included demo database
+
+This repo includes a PostgreSQL dump so you can restore **the exact same schema + data** used in the project:
+
+- Dump file: `assets/postgres_db_data.dump` (custom format)
+
+Create an empty database first (example: `talk2pg`), then restore:
+
+```bash
+createdb -U postgres talk2pg
+pg_restore -U postgres -d talk2pg --no-owner --no-privileges assets/postgres_db_data.dump
+```
+
+If you want to keep privileges for the read-only user used by this project (`analyst_user`), create the role before restoring:
+
+```bash
+psql -U postgres -d talk2pg -c "CREATE ROLE analyst_user LOGIN;"
+pg_restore -U postgres -d talk2pg assets/postgres_db_data.dump
+```
+
+If your restore tool shows errors like **`role \"analyst_user\" does not exist`**, the data can still load successfully — those messages are about missing roles/GRANTs. Using `--no-privileges --no-owner` avoids that entirely.
+
+If you see **`unrecognized configuration parameter \"transaction_timeout\"`**, your `pg_restore`/PostgreSQL version is older than the dump expects. Fix by restoring with a matching (newer) `pg_restore`, or by restoring while ignoring that setting in your tooling (many GUI tools expose an option to disable “set session parameters”).
+
+### 3. Create and activate a virtual environment
 
 ```bash
 python -m venv venv
@@ -47,7 +71,7 @@ source venv/bin/activate   # Linux/macOS
 # or: venv\Scripts\activate   # Windows
 ```
 
-### 3. Install dependencies
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -55,7 +79,7 @@ pip install -r requirements.txt
 
 Key dependencies include: `streamlit`, `transformers`, `torch`, `sqlalchemy`, `psycopg`, `python-dotenv`, `sqlglot`, and others (see `requirements.txt`).
 
-### 4. Configure environment
+### 5. Configure environment
 
 Create a `.env` file in the project root with your PostgreSQL connection details:
 
@@ -69,7 +93,7 @@ DB_NAME=your_database_name
 
 Alternatively, you can set a single `DATABASE_URL` (e.g. `postgresql+psycopg://user:pass@host:port/dbname`). The app uses `database_schema_detail.get_database_url_from_env()` to read these values.
 
-### 5. Run the application
+### 6. Run the application
 
 **Web app (Streamlit):**
 
